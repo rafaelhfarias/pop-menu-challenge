@@ -42,6 +42,6 @@ class Api::V1::MenusController < ApplicationController
   end
 
   def menu_params
-    params.require(:menu).permit(:name, :description, :active)
+    params.require(:menu).permit(:name, :description, :active, :restaurant_id)
   end
 end

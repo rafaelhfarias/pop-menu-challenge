@@ -15,9 +15,13 @@ class Api::V1::MenuItemsController < ApplicationController
   end
 
   def create
-    @menu_item = MenuItem.new(menu_item_params)
+    @menu_item = MenuItem.new(menu_item_params.except(:menu_id))
     
     if @menu_item.save
+      if params[:menu_id]
+        menu = Menu.find(params[:menu_id])
+        menu.menu_items << @menu_item unless menu.menu_items.include?(@menu_item)
+      end
       render json: @menu_item, status: :created
     else
       render json: { errors: @menu_item.errors.full_messages }, status: :unprocessable_entity
