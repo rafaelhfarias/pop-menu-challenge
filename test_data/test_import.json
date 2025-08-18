@@ -1,0 +1,40 @@
+{
+  "restaurants": [
+    {
+      "name": "HTTP Test Restaurant",
+      "address": "123 HTTP Test St",
+      "phone": "555-9999",
+      "email": "test@httprestaurant.com",
+      "menus": [
+        {
+          "name": "breakfast",
+          "menu_items": [
+            {
+              "name": "HTTP Pancakes",
+              "price": 12.50,
+              "description": "Delicious pancakes imported via HTTP",
+              "category": "Breakfast"
+            },
+            {
+              "name": "HTTP Coffee",
+              "price": 4.50,
+              "description": "Fresh coffee imported via HTTP",
+              "category": "Beverages"
+            }
+          ]
+        },
+        {
+          "name": "lunch",
+          "dishes": [
+            {
+              "name": "HTTP Burger",
+              "price": 18.00,
+              "description": "Juicy burger imported via HTTP",
+              "category": "Main Course"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

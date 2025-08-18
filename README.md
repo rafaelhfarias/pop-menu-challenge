@@ -154,7 +154,10 @@ POST /api/v1/imports
 # Send JSON file in 'file' field
 
 # Import data via command line
-rails "import:restaurants[path/to/file.json]"
+rails "import:restaurants[test_data/example.json]"
+
+# Test with sample data
+curl -X POST http://localhost:3000/api/v1/imports -F "file=@test_data/test_import.json"
 ```
 
 ## Testing
@@ -241,20 +244,14 @@ lib/tasks/
 }
 ```
 
-## Development
+## Test Data
 
-### Adding new features
-1. Write tests first (TDD)
-2. Implement functionality
-3. Run tests to ensure they pass
-4. Commit following conventional commits
+Sample JSON files for testing are available in the `test_data/` directory:
 
-### Conventional Commits
-- `feat:` for new features
-- `fix:` for bug fixes
-- `test:` for test additions
-- `docs:` for documentation
-- `refactor:` for refactoring
+- `test_data/example.json` - Original assessment data
+- `test_data/test_import.json` - Sample data for HTTP testing
+- `test_data/invalid_test.json` - Invalid JSON for error testing
+
 
 ## Technologies Used
 
@@ -265,14 +262,3 @@ lib/tasks/
 - **Shoulda Matchers** - Test matchers
 - **Docker** - Database containerization
 
-## Contributing
-
-1. Fork the project
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
